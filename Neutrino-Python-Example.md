@@ -46,9 +46,9 @@ n.loadDefaults()
 ```
 My default settings are restored!
 
-There are a couple of very tricky disclaimers, here, that I will now mention. First of all, python will do its best to convert data types, but it cannot always do the conversion. For example, if you see a function in C++ with the argument type "QStringList", you can call it with regular "Python list" -- Python will do the conversion. On the other hand, if you see a function in C++ with a custom or complicated type like "* nPhysD" (the class Neutrino uses for image buffers), Python cannot make this conversion without your help. If you try to call the function with a Python data type, the function will fail. Instead, you need to make an nPhysD type from within Python (looking at the class definition), and feed _that_ into the function. Disclaimer: I have never actually made an "nPhysD" type within Python. I have made a "QSettings" type (see examples below).
+There are a couple of very tricky disclaimers required that I will now mention. First of all, python will do its best to convert data types, but it cannot always do the conversion. For example, if you see a function in C++ with an argument of type "QStringList", you can call it with an argument of type "Python list" -- Python will do the conversion. On the other hand, if you see a function in C++ with a custom or complicated type like "nPhysD" (the class Neutrino uses for image buffers), Python cannot make this conversion without your help. If you try to call the function with a normal Python data type, the function will fail. Instead, you need to define a variable of type nPhysD from within Python (using the class definition, found in a separate .h file, as a guide), and feed _that_ into the function. Disclaimer: I have never actually made an "nPhysD" type within Python. I have made a "QSettings" type (see example directly below).
 
-Secondly, and very importantly, sometimes the same function is defined in multiple ways within a C++ file. In this case, only the _final_ definition can be called from Python.
+Secondly, and very importantly, sometimes *the same function is defined in multiple ways* within a C++ file. In this case, only the _final_ definition can be called from Python.
 
 Here is an example of this. In "GenericPan.cc", we see a function to load a configuration file defined in three different ways:
 ```C++
