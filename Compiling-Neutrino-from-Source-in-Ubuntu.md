@@ -11,7 +11,7 @@ Navigate into the source code folder.
 ```bash
 cd neutrino
 ```
-Copy “mybash” into that folder (See the wiki for a copy of this script). Follow the instructions within the “mybash” installation script to run it:
+Copy the bash script downloaded from the wiki, “mybash”, into that folder (click [here](https://github.com/phyzicist/wiktest/wiki/Ubuntu-Bash-Script-%28Compiling-Neutrino-Source%29) for the script). Follow the instructions found within the comments to run it:
 ```bash
 chmod +x mybash
 ./mybash
