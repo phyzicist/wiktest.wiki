@@ -1,6 +1,5 @@
-# Examples of Installing Neutrino & Python Scripting
-
-Explore the tabs to your right.
+# Examples from Using Neutrino
+Scott Feister, 2014-06-30
 
 [Example for Compiling Neutrino from Source in Ubuntu](https://github.com/phyzicist/wiktest/wiki/Compiling-Neutrino-from-Source-in-Ubuntu)
 
