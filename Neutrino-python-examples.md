@@ -129,16 +129,18 @@ _I found these functions under "src/pans/nOperators.cc" and "src/pans/nOperators
 For this example, you'll need to download "NumPy". Then, you can import the package to python:
 ```python
 import numpy as np
-```
-datalist1 = n.getData() # Retrieve the image from the current buffer index, as a list of lists
-datalist2 = n.getData(2) # Retrieve the image from the second buffer index, as a list of lists
-dataarray2 = np.array(datalist2) # Convert "list of lists" to a NumPy array
-```
-I did it in two steps for demonstration purposes, but more realistically you would do it in one step:
-```python
-dataarray2 = np.array(n.getData(2)) # Retrieve the image from the second buffer index, converting to NumPy array
-```
 
+datalist = n.getData(2) # Retrieve the image from the second buffer index (image represented as a list of lists)
+dataarray = np.array(datalist) # Convert "list of lists" to a NumPy array
+```
+I did it in two steps, but more realistically you would do it in one step:
+```python
+data = np.array(n.getData(2)) # Retrieve the image from the second buffer index, converting to NumPy array
+```
+And FYI, if we pass no buffer index argument, this function returns the current buffer.
+```python
+data = np.array(n.getData()) # Retrieve the image from the current buffer, converting to NumPy array
+```
 _The "getData" function is defined in "src/nGenericPan.h" and "src/nGenericPan.cc"._
 
 ### Passing images from Python to Neutrino
