@@ -1,6 +1,6 @@
 # Neutrino python examples
 
-### Prerequisites
+## Prerequisites
 Before scripting in Python, your system is properly configured.
 1. You have run the nMakefile with "py" as a target (see installation instructions)
 2. You have a file called "PyNeutrino.so" in your source files root folder
@@ -8,6 +8,7 @@ Before scripting in Python, your system is properly configured.
 
 If you cannot run Neutrino, or you cannot find "PyNeutrino.so" in your source files root folder, you are not yet ready to run Python scripts in Neutrino.
 
+## Initialization
 ### Opening the interactive Python shell
 From within a shell, navigate to the source files folder (this is the folder which contains "PyNeutrino.so"). Open a python terminal by typing "python". From this python shell, import some dependencies:
 
@@ -23,6 +24,7 @@ q = QtGui.QApplication(sys.argv)
 n = PyNeutrino.neutrino()
 ```
 
+## Basic examples
 ### Loading images
 From here, you can load in some files. One at a time:
 ```python
@@ -34,9 +36,11 @@ Or, as a list:
 myfiles = ['/media/Flashy/image001.png', '/media/Flashy/image002.png', '/usr/scott/image003.png'] # define list of image paths
 n.fileOpen(myfiles) # open the images
 ```
+I found these functions under "neutrino.cc" and "neutrino.h"
 
 ### Opening analysis windows, loading configurations
 From here, you can open Wavelet window and load in a previously saved configuration (e.g. "wvparams.ini").
+
 ```python
 # Open the wavelet window
 w = n.Wavelet() # open the wavelet window
@@ -45,12 +49,16 @@ w = n.Wavelet() # open the wavelet window
 qsett = QtCore.QSettings("./wvparams.ini", QtCore.QSettings.IniFormat) # load settings file into Python, and convert type to "QSettings" type for import to Neutrino
 w.loadSettings(qsett) # import settings file to Neutrino
 ```
+I found the Wavelet initialization function under "neutrino.cc" and "neutrino.h".
+I found the import settings functions under "GenericPan.h"
 
 ### Running analyses
 With your settings loaded, you can now run the analysis!
+
 ```python
 w.set("image", 1) # Set the Wavelet operations to operate on buffer index 1 (reference interferogram)
 w.guessCarrier() # Guess the carrier frequency
 w.doWavelet() # Do the Wavelet analysis, spawning new buffers
 w.doUnwrap() # Do the unwrap analysis
 ```
+I found these functions under "nWavelet.cc" and "nWavelet.h".
