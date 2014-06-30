@@ -24,17 +24,37 @@ q = QtGui.QApplication(sys.argv)
 n = PyNeutrino.neutrino()
 ```
 ### What can I do now?
-By running the above python code, you have opened an instance of neutrino, "n". You can now call any functions found within "neutrino.h" and "neutrino.cc" (located in the "src" directory of the source code). For example, 
+By running the above python code, you have opened an instance of neutrino, "n". You can now call any functions found within "neutrino.h" and "neutrino.cc" (located in the "src" directory of the source code). You can also call any functions found within "nGenericPan.h" and "nGenericPan.cc" (this is true for any window, a.k.a. "pan"). For example, in "neutrino.cc" there is a function defined:
+```C++
+void
+neutrino::zoomOut() {...
+```
 
-There are a couple of tricky things, here. First of all, python will do its best to convert data types, but it cannot always do the conversion. For example, if you see a function in C++ with the argument type "QStringList", and you call it giving a regular "Python list" of strings, Python will do the conversion. On the other hand, if you see a function in C++ with a custom or complicated type like "* nPhysD" (the class Neutrino uses for image buffers), Python cannot make this conversion without your help. If you try to call the function with a list of lists that represents your image, the function will fail. Instead, you need to make an nPhysD type from within Python (looking at the class definition), and feed _that_ into the function. Disclaimer: I have never actually made an "nPhysD" type within Python. I have made a "QSettings" type (see examples below).
+So, I can call this function in python as:
+```python
+n.zoomOut()
+```
+Voila! My image zooms out.
 
-Secondly, sometimes the same function is defined in multiple ways within a C++ file. In this case, only the final definition can be called from Python.
+In "nGenericPan.cc" I find a function to restore default settings:
+```C++
+void nGenericPan::loadDefaults() {...
+```
+Which I can call in python as:
+```python
+n.loadDefaults()
+```
+My default settings are restored!
 
-Here is an example of this. In "GenericPan.h", we see a function defined three times consecutively:
+There are a couple of very tricky disclaimers, here, that I will now mention. First of all, python will do its best to convert data types, but it cannot always do the conversion. For example, if you see a function in C++ with the argument type "QStringList", you can call it with regular "Python list" -- Python will do the conversion. On the other hand, if you see a function in C++ with a custom or complicated type like "* nPhysD" (the class Neutrino uses for image buffers), Python cannot make this conversion without your help. If you try to call the function with a Python data type, the function will fail. Instead, you need to make an nPhysD type from within Python (looking at the class definition), and feed _that_ into the function. Disclaimer: I have never actually made an "nPhysD" type within Python. I have made a "QSettings" type (see examples below).
+
+Secondly, and very importantly, sometimes the same function is defined in multiple ways within a C++ file. In this case, only the _final_ definition can be called from Python.
+
+Here is an example of this. In "GenericPan.cc", we see a function to load a configuration file defined in three different ways:
 ```C++
 void nGenericPan::loadSettings() {... // Opens the file dialog window and lets you locate your ".ini" file
 void nGenericPan::loadSettings(QString settingsFile) {... // Directly loads settings from specified ".ini" file
-void nGenericPan::loadSettings(QSettings *settings) {... // Directly loads settings from specified variable
+void nGenericPan::loadSettings(QSettings *settings) {... // Directly loads settings from specified "QSettings" variable
 ```
 Python only recognizes the final definition, unfortunately. This means you cannot call:
 ```python
