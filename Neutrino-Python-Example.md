@@ -139,7 +139,7 @@ I did it in two steps for demonstration purposes, but more realistically you wou
 dataarray2 = np.array(n.getData(2)) # Retrieve the image from the second buffer index, converting to NumPy array
 ```
 
-_The "getData" function is defined in "src/nGenericPan.h" and "scr/nGenericPan.cc"._
+_The "getData" function is defined in "src/nGenericPan.h" and "src/nGenericPan.cc"._
 
 ### Passing images from Python to Neutrino
 For this example, you'll need to download both "NumPy" and "SciPy".
