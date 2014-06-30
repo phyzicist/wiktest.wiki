@@ -1,5 +1,3 @@
-# Zero to Python in one page
-
 Note: Tested on Ubuntu 13.10 64-bit system. Installation script “mybash” is definitely for Ubuntu.
 
 Pull down the latest Neutrino source code from GitHub:
@@ -28,4 +26,4 @@ Open a python shell via:
 ```bash
  ./pyrun.sh
 ```
-Now that you are within the python shell, follow the instructions on the Wiki!
+Now that you are within the python shell, follow the python scripting instructions on the Wiki!
