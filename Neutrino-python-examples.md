@@ -107,7 +107,7 @@ _I found the import settings functions under "src/GenericPan.h"._
 With your settings loaded, you can now run the analysis!
 
 ```python
-w.set("image", 1) # Set the Wavelet operations to operate on buffer index 1 ("image" refers to the Wavelet tab dropdown variable name, found by hovering over the dropdown menu)
+w.set("image", 1) # Set the Wavelet operations to operate on buffer index 1 ("image" refers to the first Wavelet dropdown menu. The variable name "image" was found by hovering over the dropdown menu.)
 w.guessCarrier() # Guess the carrier frequency
 w.doWavelet() # Do the Wavelet analysis, spawning new buffers
 w.doUnwrap() # Do the unwrap analysis
