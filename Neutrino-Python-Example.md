@@ -24,7 +24,7 @@ q = QtGui.QApplication(sys.argv)
 n = PyNeutrino.neutrino()
 ```
 ### What can I do now?
-By running the above Python code, you have opened an instance of Neutrino, "n". You can now call any functions found within "neutrino.h" and "neutrino.cc" (located in the "src" directory of the source code). You can also call any functions found within "nGenericPan.h" and "nGenericPan.cc" (this is true for any windows, a.k.a. "pans"). For example, in "neutrino.cc" there is a function defined:
+By running the above Python code, you have opened an instance of Neutrino, "n". You can now call any functions found within "src/neutrino.h" and "src/neutrino.cc". You can also call any functions found within "src/nGenericPan.h" and "src/nGenericPan.cc" (this is true for any windows, a.k.a. "pans"). For example, in "neutrino.cc" there is a function defined:
 ```C++
 void
 neutrino::zoomOut() {...
@@ -50,7 +50,7 @@ There are a couple of very tricky disclaimers required that I will now mention. 
 
 Secondly, and very importantly, sometimes *the same function is defined in multiple ways* within a C++ file. In this case, only the _final_ definition can be called from Python.
 
-Here is an example of the second disclaimer. In "GenericPan.cc", we see a function to load window configuration settings defined in three different ways:
+Here is an example of the second disclaimer. In "src/GenericPan.cc", we see a function to load window configuration settings defined in three different ways:
 ```C++
 void nGenericPan::loadSettings() {... // Opens the file dialog window and lets you locate your ".ini" file
 void nGenericPan::loadSettings(QString settingsFile) {... // Directly loads settings from specified ".ini" file
@@ -83,7 +83,7 @@ Or, as a list:
 myfiles = ['/media/Flashy/image001.png', '/media/Flashy/image002.png', '/usr/scott/image003.png'] # define list of image paths
 n.fileOpen(myfiles) # open the images
 ```
-_I found these functions under "neutrino.cc" and "neutrino.h"_
+_I found these functions under "src/neutrino.cc" and "src/neutrino.h"_
 
 ### Opening analysis windows, loading configurations
 From here, you can open Wavelet window and load in a previously saved configuration (e.g. "wvparams.ini").
@@ -96,8 +96,8 @@ w = n.Wavelet() # open the wavelet window
 qsett = QtCore.QSettings("./wvparams.ini", QtCore.QSettings.IniFormat) # load settings file into Python, and convert type to "QSettings" type for import to Neutrino
 w.loadSettings(qsett) # import settings file to Neutrino
 ```
-_I found the Wavelet() function under "neutrino.cc" and "neutrino.h"._
-_I found the import settings functions under "GenericPan.h"._
+_I found the Wavelet() function under "src/neutrino.cc" and "src/neutrino.h"._
+_I found the import settings functions under "src/GenericPan.h"._
 
 ### Running analyses
 With your settings loaded, you can now run the analysis!
@@ -108,7 +108,7 @@ w.guessCarrier() # Guess the carrier frequency
 w.doWavelet() # Do the Wavelet analysis, spawning new buffers
 w.doUnwrap() # Do the unwrap analysis
 ```
-_I found these functions under "nWavelet.cc" and "nWavelet.h"._
+_I found these functions under "src/pans/nWavelet.cc" and "src/pans/nWavelet.h"._
 
 ## Advanced scripting
 ### Passing images from Neutrino to Python
@@ -116,11 +116,24 @@ For this example, you'll need to download "NumPy". Then, you can import the pack
 ```python
 import numpy as np
 ```
-
-datalist = n.getData(2) # Retrieve the image from the second buffer index, as a list of lists
-dataarray = np.array(datalist) # Convert "list of lists" to a NumPy array
+datalist1 = n.getData() # Retrieve the image from the current buffer index, as a list of lists
+datalist2 = n.getData(2) # Retrieve the image from the second buffer index, as a list of lists
+dataarray2 = np.array(datalist2) # Convert "list of lists" to a NumPy array
 ```
 I did it in two steps for demonstration purposes, but more realistically you would do it in one step:
 ```python
-data = np.array(n.getData(2)) # Retrieve the image from the second buffer index, converting to NumPy array
+dataarray2 = np.array(n.getData(2)) # Retrieve the image from the second buffer index, converting to NumPy array
 ```
+
+_The "getData" function is defined in "src/nGenericPan.h" and "scr/nGenericPan.cc"._
+
+### Passing images from Python to Neutrino
+For this example, you'll need to download both "NumPy" and "SciPy".
+```python
+from scipy import misc
+myarray = misc.imread('/media/Flashy/image001.png') # use Python to read the image into a NumPy array
+n.setData(myarray.tolist(), 2) # insert the NumPy array into Neutrino buffer 2
+```
+This method might be used to load images from sources that Neutrino does not recognize, but Python does (such as a camera image stream).
+
+_The "setData" function is defined in "src/nGenericPan.h" and "scr/nGenericPan.cc"._
