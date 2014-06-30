@@ -11,6 +11,7 @@ If you cannot run Neutrino, or you cannot find "PyNeutrino.so" in your source fi
 ## First steps
 From within a shell, navigate to the source files folder (this is the folder which contains "PyNeutrino.so"). Open a python terminal by typing "python". From this python shell, import some dependencies:
 
+### Starting Neutrino from Python
 ```python
 from PyQt4 import QtCore, QtGui, uic
 import PyNeutrino
@@ -20,11 +21,22 @@ print 'Initializing...'
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 q = QtGui.QApplication(sys.argv)
 n = PyNeutrino.neutrino()
-print 'Successfully started Neutrino.'
 ```
 
-From here, you can open Wavelet window, and a previously saved configuration (e.g. "wvparams.ini").
+### Loading images
+From here, you can load in some files. One at a time:
+```python
+file = '/media/Flashy/image001.png' # define image path
+n.openFile(file) # open the image
+```
+Or, two or more at a time:
+```python
+files = ['/media/Flashy/image001.png', '/media/Flashy/image002.png', '/usr/scott/image003.png'] # define list of image paths
+n.fileOpen(myfiles) # open the images
+```
 
+### Opening analysis windows, loading configurations
+From here, you can open Wavelet window and load in a previously saved configuration (e.g. "wvparams.ini").
 ```python
 # Open the wavelet window
 w = n.Wavelet() # open the wavelet window
@@ -34,6 +46,7 @@ qsett = QtCore.QSettings("./wvparams.ini", QtCore.QSettings.IniFormat) # load se
 w.loadSettings(qsett) # import settings file to Neutrino
 ```
 
+### Running analyses
 With your settings loaded, you can now run the analysis!
 ```python
 w.set("image", 1) # Set the Wavelet operations to operate on buffer index 1 (reference interferogram)
