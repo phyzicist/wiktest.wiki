@@ -36,7 +36,7 @@ Or, as a list:
 myfiles = ['/media/Flashy/image001.png', '/media/Flashy/image002.png', '/usr/scott/image003.png'] # define list of image paths
 n.fileOpen(myfiles) # open the images
 ```
-I found these functions under "neutrino.cc" and "neutrino.h"
+_I found these functions under "neutrino.cc" and "neutrino.h"_
 
 ### Opening analysis windows, loading configurations
 From here, you can open Wavelet window and load in a previously saved configuration (e.g. "wvparams.ini").
@@ -49,8 +49,8 @@ w = n.Wavelet() # open the wavelet window
 qsett = QtCore.QSettings("./wvparams.ini", QtCore.QSettings.IniFormat) # load settings file into Python, and convert type to "QSettings" type for import to Neutrino
 w.loadSettings(qsett) # import settings file to Neutrino
 ```
-I found the Wavelet initialization function under "neutrino.cc" and "neutrino.h".
-I found the import settings functions under "GenericPan.h"
+_I found the Wavelet initialization function under "neutrino.cc" and "neutrino.h"._
+_I found the import settings functions under "GenericPan.h"._
 
 ### Running analyses
 With your settings loaded, you can now run the analysis!
@@ -61,4 +61,4 @@ w.guessCarrier() # Guess the carrier frequency
 w.doWavelet() # Do the Wavelet analysis, spawning new buffers
 w.doUnwrap() # Do the unwrap analysis
 ```
-I found these functions under "nWavelet.cc" and "nWavelet.h".
+_I found these functions under "nWavelet.cc" and "nWavelet.h"._
