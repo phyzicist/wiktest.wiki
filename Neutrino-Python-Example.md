@@ -1,6 +1,6 @@
 # Neutrino python examples
 
-## Prerequisites
+### Prerequisites
 Before scripting in Python, your system is properly configured.
 1. You have run the nMakefile with "py" as a target (see installation instructions)
 2. You have a file called "PyNeutrino.so" in your source files root folder
@@ -8,10 +8,10 @@ Before scripting in Python, your system is properly configured.
 
 If you cannot run Neutrino, or you cannot find "PyNeutrino.so" in your source files root folder, you are not yet ready to run Python scripts in Neutrino.
 
-## First steps
+### Opening the interactive Python shell
 From within a shell, navigate to the source files folder (this is the folder which contains "PyNeutrino.so"). Open a python terminal by typing "python". From this python shell, import some dependencies:
 
-### Starting Neutrino from Python
+### Initializing a Neutrino instance
 ```python
 from PyQt4 import QtCore, QtGui, uic
 import PyNeutrino
