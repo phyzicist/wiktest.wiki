@@ -26,12 +26,12 @@ n = PyNeutrino.neutrino()
 ### Loading images
 From here, you can load in some files. One at a time:
 ```python
-file = '/media/Flashy/image001.png' # define image path
-n.openFile(file) # open the image
+myfile = '/media/Flashy/image001.png' # define image path
+n.openFile(myfile) # open the image
 ```
-Or, two or more at a time:
+Or, as a list:
 ```python
-files = ['/media/Flashy/image001.png', '/media/Flashy/image002.png', '/usr/scott/image003.png'] # define list of image paths
+myfiles = ['/media/Flashy/image001.png', '/media/Flashy/image002.png', '/usr/scott/image003.png'] # define list of image paths
 n.fileOpen(myfiles) # open the images
 ```
 
