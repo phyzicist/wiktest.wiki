@@ -1,0 +1,43 @@
+# Neutrino python examples
+
+## Prerequisites
+Before scripting in Python, your system is properly configured.
+1. You have run the nMakefile with "py" as a target (see installation instructions)
+2. You have a file called "PyNeutrino.so" in your source files root folder
+3. Neutrino runs properly, either via "./Neutrino" (if you did your own installation) or "./runme.sh" (if you followed my instructions for installation).
+
+If you cannot run Neutrino, or you cannot find "PyNeutrino.so" in your source files root folder, you are not yet ready to run Python scripts in Neutrino.
+
+## First steps
+From within a shell, navigate to the source files folder (this is the folder which contains "PyNeutrino.so"). Open a python terminal by typing "python". From this python shell, import some dependencies:
+
+```python
+from PyQt4 import QtCore, QtGui, uic
+import PyNeutrino
+import sys
+
+print 'Initializing...'
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+q = QtGui.QApplication(sys.argv)
+n = PyNeutrino.neutrino()
+print 'Successfully started Neutrino.'
+```
+
+From here, you can open Wavelet window, and a previously saved configuration (e.g. "wvparams.ini").
+
+```python
+# Open the wavelet window
+w = n.Wavelet() # open the wavelet window
+
+# Load a previously saved Wavelet configuration, "./wvparams.ini"
+qsett = QtCore.QSettings("./wvparams.ini", QtCore.QSettings.IniFormat) # load settings file into Python, and convert type to "QSettings" type for import to Neutrino
+w.loadSettings(qsett) # import settings file to Neutrino
+```
+
+With your settings loaded, you can now run the analysis!
+```python
+w.set("image", 1) # Set the Wavelet operations to operate on buffer index 1 (reference interferogram)
+w.guessCarrier() # Guess the carrier frequency
+w.doWavelet() # Do the Wavelet analysis, spawning new buffers
+w.doUnwrap() # Do the unwrap analysis
+```
