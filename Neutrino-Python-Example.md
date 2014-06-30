@@ -107,12 +107,22 @@ _I found the import settings functions under "src/GenericPan.h"._
 With your settings loaded, you can now run the analysis!
 
 ```python
-w.set("image", 1) # Set the Wavelet operations to operate on buffer index 1 (reference interferogram)
+w.set("image", 1) # Set the Wavelet operations to operate on buffer index 1 ("image" refers to the Wavelet tab dropdown variable name, found by hovering over the dropdown menu)
 w.guessCarrier() # Guess the carrier frequency
 w.doWavelet() # Do the Wavelet analysis, spawning new buffers
 w.doUnwrap() # Do the unwrap analysis
 ```
 _I found these functions under "src/pans/nWavelet.cc" and "src/pans/nWavelet.h"._
+
+You can open other windows, like the math operations window:
+```python
+ma = n.MathOperations()
+```
+And after loading data, you can call functions such as:
+```python
+ma.doOperation()
+```
+_I found these functions under "src/pans/nOperators.cc" and "src/pans/nOperators.h"._
 
 ## Advanced scripting
 ### Passing images from Neutrino to Python
