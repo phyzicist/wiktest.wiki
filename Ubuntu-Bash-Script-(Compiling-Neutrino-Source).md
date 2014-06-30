@@ -1,3 +1,4 @@
+```bash
 #!/bin/bash
 
 ############# Neutrino installation script #############
@@ -123,3 +124,4 @@ chmod +x "${MYPWD}/pyrun.sh" # make script executable
 # Finished
 echo 'All done!'
 echo 'Execute Neutrino via "./runme.sh", or open a python shell via "./pyrun.sh".'
+```
