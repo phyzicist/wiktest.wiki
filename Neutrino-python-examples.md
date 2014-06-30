@@ -27,7 +27,9 @@ q = QtGui.QApplication(sys.argv)
 n = PyNeutrino.neutrino()
 ```
 ### What can I do now?
-By running the above Python code, you have opened an instance of Neutrino, "n". You can now call any functions found within "src/neutrino.h" and "src/neutrino.cc". You can also call any functions found within "src/nGenericPan.h" and "src/nGenericPan.cc" (this is true for any windows, a.k.a. "pans"). For example, in "neutrino.cc" there is a function defined:
+By running the above Python code, you have opened an instance of Neutrino, "n". You can now call any functions found within "src/neutrino.h" and "src/neutrino.cc". You can also call any functions found within "src/nGenericPan.h" and "src/nGenericPan.cc" (these functions are available any windows, a.k.a. "pans", be it a Neutrino window, Wavelet window, Math Operations window, etc.).
+
+For example, in "neutrino.cc" there is a function defined:
 ```C++
 void
 neutrino::zoomOut() {...
