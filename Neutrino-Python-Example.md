@@ -49,7 +49,7 @@ w = n.Wavelet() # open the wavelet window
 qsett = QtCore.QSettings("./wvparams.ini", QtCore.QSettings.IniFormat) # load settings file into Python, and convert type to "QSettings" type for import to Neutrino
 w.loadSettings(qsett) # import settings file to Neutrino
 ```
-_I found the Wavelet initialization function under "neutrino.cc" and "neutrino.h"._
+_I found the Wavelet() function under "neutrino.cc" and "neutrino.h"._
 _I found the import settings functions under "GenericPan.h"._
 
 ### Running analyses
@@ -62,3 +62,18 @@ w.doWavelet() # Do the Wavelet analysis, spawning new buffers
 w.doUnwrap() # Do the unwrap analysis
 ```
 _I found these functions under "nWavelet.cc" and "nWavelet.h"._
+
+## Advanced scripting
+### Passing images from Neutrino to Python
+For this example, you'll need to download "NumPy". Then, you can import the package to python:
+```python
+import numpy as np
+```
+
+datalist = n.getData(2) # Retrieve the image from the second buffer index, as a list of lists
+dataarray = np.array(datalist) # Convert "list of lists" to a NumPy array
+```
+I did it in two steps for demonstration purposes, but more realistically you would do it in one step:
+```python
+data = np.array(n.getData(2)) # Retrieve the image from the second buffer index, converting to NumPy array
+```
