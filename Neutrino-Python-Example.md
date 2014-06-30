@@ -30,7 +30,7 @@ There are a couple of tricky things, here. First of all, python will do its best
 
 Secondly, sometimes the same function is defined in multiple ways within a C++ file. In this case, only the final definition can be called from Python.
 
-Here is an example of this. In "GenericPan.h", we see a function defined twice:
+Here is an example of this. In "GenericPan.h", we see a function defined three times consecutively:
 ```C++
 void nGenericPan::loadSettings() {... // Opens the file dialog window and lets you locate your ".ini" file
 void nGenericPan::loadSettings(QString settingsFile) {... // Directly loads settings from specified ".ini" file
@@ -39,12 +39,16 @@ void nGenericPan::loadSettings(QSettings *settings) {... // Directly loads setti
 Python only recognizes the final definition, unfortunately. This means you cannot call:
 ```python
 n.loadSettings() # Not enough arguments!
-n.loadSetting("./mysettings.ini") # Argument is a string, not "QSettings!"
+n.loadSetting("./mysettings.ini") # Argument is string type, not "QSettings" type!
 ```
-The workaround is that you must define a "QSettings" variable using Python, and pass that in so as to satisfy the third and final definition of "loadSettings(QSettings *settings)". The "QSettings" class is defined in "GenericPan.h".
+
+The workaround is that you must define a "QSettings" variable using Python, and pass that in so as to satisfy the third and final definition of "nGenericPan::loadSettings". The "QSettings" class is defined online, at http://pyqt.sourceforge.net/Docs/PyQt4/qtcore.html. You can find other "Q" type definitions at http://pyqt.sourceforge.net/Docs/PyQt4/qtcore.html.
+
 ```python
-qsett = QtCore.QSettings("./wvparams.ini", QtCore.QSettings.IniFormat) # load settings file into Python, and convert type to "QSettings" type for import to Neutrino
-w.loadSettings(qsett) # import settings file to Neutrino
+# Define a variable of type "QSettings" using my settings file
+qsett = QtCore.QSettings("./mysettings.ini", QtCore.QSettings.IniFormat) # load settings file into Python, and convert type to "QSettings" type
+# 
+n.loadSettings(qsett) # Load in your settings, calling the third and final definition of the "loadSettings" function
 ```
 
 ## Basic examples
