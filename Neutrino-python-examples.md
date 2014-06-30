@@ -146,7 +146,9 @@ _The "getData" function is defined in "src/nGenericPan.h" and "src/nGenericPan.c
 ### Passing images from Python to Neutrino
 For this example, you'll need to download both "NumPy" and "SciPy".
 ```python
+import numpy as np
 from scipy import misc
+
 myarray = misc.imread('/media/Flashy/image001.png') # use Python to read the image into a NumPy array
 n.setData(myarray.tolist(), 2) # insert the NumPy array into Neutrino buffer 2
 ```
