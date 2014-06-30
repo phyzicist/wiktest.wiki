@@ -2,9 +2,13 @@
 
 ## Prerequisites
 Before scripting in Python, your system is properly configured.
+
 1. You have run the nMakefile with "py" as a target (see installation instructions)
+
 2. You have a file called "PyNeutrino.so" in your source files root folder
+
 3. Neutrino runs properly, either via "./Neutrino" (if you did your own installation) or "./runme.sh" (if you followed my instructions for installation).
+
 
 If you cannot run Neutrino, or you cannot find "PyNeutrino.so" in your source files root folder, you are not yet ready to run Python scripts in Neutrino.
 
@@ -136,4 +140,4 @@ n.setData(myarray.tolist(), 2) # insert the NumPy array into Neutrino buffer 2
 ```
 This method might be used to load images from sources that Neutrino does not recognize, but Python does (such as a camera image stream).
 
-_The "setData" function is defined in "src/nGenericPan.h" and "scr/nGenericPan.cc"._
+_The "setData" function is defined in "src/nGenericPan.h" and "src/nGenericPan.cc"._
