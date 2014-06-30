@@ -1,4 +1,3 @@
-```bash
 #!/bin/bash
 
 ############# Neutrino installation script #############
@@ -9,7 +8,7 @@
 # Prerequisites:
 #   1. Ubuntu (tested on 13.10 64-bit)
 #	2. Good internet connectivity
-#	3. Neutrino source files -- unzipped, or, alternatively, cloned from git)
+#	3. Neutrino source files -- unzipped, or, alternatively, cloned from git
 #
 # How to use this script to compile Neutrino:
 #	1. Navigate into the folder containing Neutrino source code files
@@ -40,8 +39,8 @@
 #	* A future Neutrino makefile might resolve the dependencies that this script retrieves, rendering the script useless.
 
 ## Initialize
-MYPWD=${PWD}
 echo 'Hello world!'
+MYPWD=${PWD} # Store current working directory (Neutrino source files root folder) to variable
 
 ## Update Ubuntu's repository
 sudo apt-get -y update
@@ -55,7 +54,7 @@ sudo apt-get -y install autoconf2.13
 sudo apt-get -y install g++ # get a compiler for C++
 
 ## Install Initial Dependencies
-sudo apt-get -y install libcfitsio3-dev # Resolve "-lcfitsio" compile error
+sudo apt-get -y install libcfitsio3-dev # -lcfitsio
 # -ldf, (Language definition file?)
 sudo apt-get -y install libgsl-dev # -lgsl
 sudo apt-get -y install libgsl0-dev # -lgslcblas
@@ -85,6 +84,8 @@ sudo apt-get -y install python-h5py # useful for saving HDF5 files
 sudo apt-get -y install imagej # ImageJ has wonderful functionalities for splitting up AVIs, etc.; Downloads Java as well
 
 ## MAKE THE HACK ATTACK HDF5 LINKS
+# The Neutrino installer looks for HDF5 files in '/usr/local/include/', but Ubuntu installs them to '/usr/include/'.
+# We make symlinks from where they are to where Neutrino looks.
 sudo ln -s /usr/include/hdf5*.h /usr/local/include/
 sudo ln -s /usr/include/H5*.h /usr/local/include/
 sudo ln -s /usr/include/hdf /usr/local/include/
@@ -122,4 +123,3 @@ chmod +x "${MYPWD}/pyrun.sh" # make script executable
 # Finished
 echo 'All done!'
 echo 'Execute Neutrino via "./runme.sh", or open a python shell via "./pyrun.sh".'
-```
