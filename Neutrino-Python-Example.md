@@ -50,7 +50,7 @@ There are a couple of very tricky disclaimers required that I will now mention. 
 
 Secondly, and very importantly, sometimes *the same function is defined in multiple ways* within a C++ file. In this case, only the _final_ definition can be called from Python.
 
-Here is an example of this. In "GenericPan.cc", we see a function to load a configuration file defined in three different ways:
+Here is an example of the second disclaimer. In "GenericPan.cc", we see a function to load a configuration file defined in three different ways:
 ```C++
 void nGenericPan::loadSettings() {... // Opens the file dialog window and lets you locate your ".ini" file
 void nGenericPan::loadSettings(QString settingsFile) {... // Directly loads settings from specified ".ini" file
@@ -62,7 +62,7 @@ n.loadSettings() # Not enough arguments!
 n.loadSetting("./mysettings.ini") # Argument is string type, not "QSettings" type!
 ```
 
-The workaround is that you must define a "QSettings" variable using Python, and pass that in so as to satisfy the third and final definition of "nGenericPan::loadSettings". The "QSettings" class is defined online, at http://pyqt.sourceforge.net/Docs/PyQt4/qtcore.html. You can find other "Q" type definitions at http://pyqt.sourceforge.net/Docs/PyQt4/qtcore.html.
+If you want to load settings from Python, the workaround is that you must define a "QSettings" variable in Python and pass that in so as to satisfy the third and final definition of "nGenericPan::loadSettings". The "QSettings" class is defined online, at http://pyqt.sourceforge.net/Docs/PyQt4/qtcore.html. You can find other "Q" type definitions at http://pyqt.sourceforge.net/Docs/PyQt4/qtcore.html.
 
 ```python
 # Define a variable of type "QSettings" using my settings file
