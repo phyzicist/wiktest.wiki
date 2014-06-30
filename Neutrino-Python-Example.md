@@ -10,7 +10,7 @@ If you cannot run Neutrino, or you cannot find "PyNeutrino.so" in your source fi
 
 ## Initialization
 ### Opening the interactive Python shell
-From within a shell, navigate to the source files folder (this is the folder which contains "PyNeutrino.so"). Open a python terminal by typing "python". From this python shell, import some dependencies:
+From within a shell, navigate to the source files folder (this is the folder which contains "PyNeutrino.so"). Open a Python terminal by typing "python". From this Python shell, import some dependencies:
 
 ### Initializing a Neutrino instance
 ```python
@@ -24,13 +24,13 @@ q = QtGui.QApplication(sys.argv)
 n = PyNeutrino.neutrino()
 ```
 ### What can I do now?
-By running the above python code, you have opened an instance of neutrino, "n". You can now call any functions found within "neutrino.h" and "neutrino.cc" (located in the "src" directory of the source code). You can also call any functions found within "nGenericPan.h" and "nGenericPan.cc" (this is true for any window, a.k.a. "pan"). For example, in "neutrino.cc" there is a function defined:
+By running the above Python code, you have opened an instance of Neutrino, "n". You can now call any functions found within "neutrino.h" and "neutrino.cc" (located in the "src" directory of the source code). You can also call any functions found within "nGenericPan.h" and "nGenericPan.cc" (this is true for any windows, a.k.a. "pans"). For example, in "neutrino.cc" there is a function defined:
 ```C++
 void
 neutrino::zoomOut() {...
 ```
 
-So, I can call this function in python as:
+So, I can call this function in Python as:
 ```python
 n.zoomOut()
 ```
@@ -40,17 +40,17 @@ In "nGenericPan.cc" I find a function to restore default settings:
 ```C++
 void nGenericPan::loadDefaults() {...
 ```
-Which I can call in python as:
+Which I can call in Python as:
 ```python
 n.loadDefaults()
 ```
 My default settings are restored!
 
-There are a couple of very tricky disclaimers required that I will now mention. First of all, python will do its best to convert data types, but it cannot always do the conversion. For example, if you see a function in C++ with an argument of type "QStringList", you can call it with an argument of type "Python list" -- Python will do the conversion. On the other hand, if you see a function in C++ with a custom or complicated type like "nPhysD" (the class Neutrino uses for image buffers), Python cannot make this conversion without your help. If you try to call the function with a normal Python data type, the function will fail. Instead, you need to define a variable of type nPhysD from within Python (using the class definition, found in a separate .h file, as a guide), and feed _that_ into the function. Disclaimer: I have never actually made an "nPhysD" type within Python. I have made a "QSettings" type (see example directly below).
+There are a couple of very tricky disclaimers required that I will now mention. First of all, Python will do its best to convert data types, but it cannot always do the conversion. For example, if you see a function in C++ with an argument of type "QStringList", you can call it with an argument of type "Python list" -- Python will do the conversion. On the other hand, if you see a function in C++ with a custom or complicated type like "nPhysD" (the class Neutrino uses for image buffers), Python cannot make this conversion without your help. If you try to call the function with a normal Python data type, the function will fail. Instead, you need to define a variable of type nPhysD from within Python (using the class definition, found in a separate .h file, as a guide), and feed _that_ into the function. Disclaimer: I have never actually made an "nPhysD" type within Python. I have made a "QSettings" type (see example directly below).
 
 Secondly, and very importantly, sometimes *the same function is defined in multiple ways* within a C++ file. In this case, only the _final_ definition can be called from Python.
 
-Here is an example of the second disclaimer. In "GenericPan.cc", we see a function to load a configuration file defined in three different ways:
+Here is an example of the second disclaimer. In "GenericPan.cc", we see a function to load window configuration settings defined in three different ways:
 ```C++
 void nGenericPan::loadSettings() {... // Opens the file dialog window and lets you locate your ".ini" file
 void nGenericPan::loadSettings(QString settingsFile) {... // Directly loads settings from specified ".ini" file
@@ -65,10 +65,10 @@ n.loadSetting("./mysettings.ini") # Argument is string type, not "QSettings" typ
 If you want to load settings from Python, the workaround is that you must define a "QSettings" variable in Python and pass that in so as to satisfy the third and final definition of "nGenericPan::loadSettings". The "QSettings" class is defined online, at http://pyqt.sourceforge.net/Docs/PyQt4/qtcore.html. You can find other "Q" type definitions at http://pyqt.sourceforge.net/Docs/PyQt4/qtcore.html.
 
 ```python
-# Define a variable of type "QSettings" using my settings file
+# Define a variable of type "QSettings" using my .ini settings file as the source
 qsett = QtCore.QSettings("./mysettings.ini", QtCore.QSettings.IniFormat) # load settings file into Python, and convert type to "QSettings" type
 # 
-n.loadSettings(qsett) # Load in your settings, calling the third and final definition of the "loadSettings" function
+n.loadSettings(qsett) # Load in my settings according to the third and final definition of "nGenericPan::loadSettings"
 ```
 
 ## Basic examples
