@@ -3,7 +3,7 @@
 ## Prerequisites
 Before scripting Neutrino in Python, ensure your system is properly configured.
 
-1. You have run the nMakefile with "py" as a target (see installation instructions)
+1. If compiling from source, you have run the nMakefile with "py" as a target (see installation instructions)
 
 2. You have a file called "PyNeutrino.so" (or Mac/Windows equivalent) in your source files root folder
 
