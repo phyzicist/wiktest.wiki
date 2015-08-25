@@ -85,12 +85,24 @@ sudo apt-get -y install python-numpy python-scipy python-matplotlib # for advanc
 sudo apt-get -y install python-h5py # useful for saving HDF5 files
 
 ## MAKE THE HACK ATTACK HDF5 LINKS
-echo '## MAKING THE HACK-ATTACK HDF5 LINKS ##'
-# The Neutrino installer looks for HDF5 files in '/usr/local/include/', but Ubuntu installs them to '/usr/include/'.
+echo '## MAKING THE HACK-ATTACK REPLACEMENTS ##'
+# The Neutrino installer looks for HDF5 files in '/usr/local/include/', but Ubuntu installs them to '/usr/include/' for Ubuntu 14 and '/usr/include/hdf5/serial' for Ubuntu 15.
 # We make symlinks from where they are to where Neutrino looks.
-sudo ln -s /usr/include/hdf5*.h /usr/local/include/
-sudo ln -s /usr/include/H5*.h /usr/local/include/
+
 sudo ln -s /usr/include/hdf /usr/local/include/
+if [ -d "/usr/include/hdf5/serial" ]; then
+	# Ubuntu 15 style HDF5 library hierarchy. Need to move both .h and shared libraries.
+	sudo ln -s /usr/include/hdf5/serial/hdf5*.h /usr/local/include/
+	sudo ln -s /usr/include/hdf5/serial/H5*.h /usr/local/include/
+	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/hdf5_hl.so /usr/lib/x86_64-linux-gnu/hdf5_hl.so
+	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/hdf5_hl.a /usr/lib/x86_64-linux-gnu/hdf5_hl.a
+	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/hdf5.so /usr/lib/x86_64-linux-gnu/hdf5.so
+	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/hdf5.a /usr/lib/x86_64-linux-gnu/hdf5.a
+else
+	# Ubuntu 14 style HDF5 library hierarchy. Need to move the .h
+	sudo ln -s /usr/include/hdf5*.h /usr/local/include/
+	sudo ln -s /usr/include/H5*.h /usr/local/include/
+fi
 
 echo '############# Part 2 of 3: Downloading the latest Neutrino! ###############'
 
