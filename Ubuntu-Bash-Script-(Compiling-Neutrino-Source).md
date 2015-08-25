@@ -1,4 +1,6 @@
 ```bash
+#!/bin/bash
+
 ############# Neutrino installation script #############
 # This script downloads and compiles Neutrino from source in Ubuntu. It downloads the source code itself
 # along with all dependencies necessary with on top of the base Ubuntu desktop system.
