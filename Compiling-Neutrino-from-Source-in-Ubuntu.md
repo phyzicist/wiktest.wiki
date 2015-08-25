@@ -7,7 +7,7 @@ sudo apt-get install git
 git clone git://github.com/aflux/neutrino
 ```
 
-Navigate into the source code folder:
+Navigate into the newly-minted source code folder:
 ```bash
 cd neutrino
 ```
