@@ -63,7 +63,7 @@ Now that that's done, we can try and make the main program (./Neutrino). Cross y
 make -f nMakefile
 ```
 
-If that worked (there is now a file in the folder called "Neutrino"), make the python hooks (./PyNeutrino.so)
+If that worked (and there is now a file in the source code folder called "Neutrino"), make the python hooks (./PyNeutrino.so)
 ```bash
 make -f nMakefile py
 ```
@@ -76,4 +76,4 @@ sudo cp libNeutrino.so.1 nPhysImage/libnPhysImageF.so /usr/lib/
 After a successful compile, you can do things such as:
  1. Run Neutrino from within the source code folder via "./Neutrino"
  2. Open a python shell within the source code folder via "python"
- 3. Make a python script (e.g. "myscript.py") within the "neutrino" folder, then run it via "python myscript.py"
+ 3. Make a python script (e.g. "myscript.py") within the source code folder, then run it via "python myscript.py"
