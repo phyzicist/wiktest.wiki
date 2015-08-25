@@ -1,5 +1,7 @@
 This page walks you through installation of Neutrino from source, including the installing of the python scripting hooks. The methods were tested on Ubuntu 14.04.3 LTS 64-bit system. These instructions really only work for Ubuntu, I would imagine, but they may give any Debian users a starting point as to the required packages.
 
+If you are feeling bold, you can download a bash script to run all the code found on this page [here](https://github.com/phyzicist/wiktest/wiki/Ubuntu-Bash-Script-%28Compiling-Neutrino-Source%29). I'd recommend going through it step-by-step to check that it works on your system, though!
+
 Pull down the latest Neutrino source code from GitHub:
 
 ```bash
