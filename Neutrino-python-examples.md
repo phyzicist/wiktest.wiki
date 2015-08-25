@@ -7,13 +7,13 @@ Before scripting Neutrino in Python, ensure your system is properly configured.
 
 2. You have a file called "PyNeutrino.so" (or Mac/Windows equivalent to ".so") in your source files root folder
 
-3. Neutrino runs properly, either via "./Neutrino" (if you did your own installation) or "./runme.sh" (if you followed my instructions for installation).
+3. Neutrino runs properly, via "./Neutrino".
 
 If you cannot run Neutrino, or you cannot find "PyNeutrino.so" (or Mac/Windows equivalent) in your source files root folder, you are not yet ready to run Python scripts in Neutrino.
 
 ## Initialization
 ### Opening the interactive Python shell
-From within a shell, navigate to the source files folder (this is the folder which contains "PyNeutrino.so"). Open a Python terminal by typing "python". From this Python shell, import some dependencies:
+From within a shell, navigate to the source file folder (the folder which contains "PyNeutrino.so"). Open a Python terminal by typing "python". From this Python shell, import some dependencies:
 
 ### Initializing a Neutrino instance
 ```python
