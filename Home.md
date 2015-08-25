@@ -1,5 +1,5 @@
 # Examples from Using Neutrino
-Scott Feister, 2014-06-30
+Scott Feister, 2015-08-24
 
 [Example for Compiling Neutrino from Source in Ubuntu](https://github.com/phyzicist/wiktest/wiki/Compiling-Neutrino-from-Source-in-Ubuntu)
 
