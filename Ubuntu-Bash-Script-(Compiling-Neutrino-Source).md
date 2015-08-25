@@ -125,7 +125,7 @@ if ! [dpkg-query -W python-qt4-dev]; then
 	tar -xvf PyQt-*
 	cd PyQt-*
 	python configure.py --confirm-license
-	make -j
+	make
 	sudo make install
 	cd ..
 fi
