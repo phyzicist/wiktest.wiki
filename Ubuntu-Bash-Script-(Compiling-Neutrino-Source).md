@@ -94,10 +94,8 @@ if [ -d "/usr/include/hdf5/serial" ]; then
 	# Ubuntu 15 style HDF5 library hierarchy. Need to move both .h and shared libraries.
 	sudo ln -s /usr/include/hdf5/serial/hdf5*.h /usr/local/include/
 	sudo ln -s /usr/include/hdf5/serial/H5*.h /usr/local/include/
-	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/hdf5_hl.so /usr/lib/x86_64-linux-gnu/hdf5_hl.so
-	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/hdf5_hl.a /usr/lib/x86_64-linux-gnu/hdf5_hl.a
-	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/hdf5.so /usr/lib/x86_64-linux-gnu/hdf5.so
-	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/hdf5.a /usr/lib/x86_64-linux-gnu/hdf5.a
+	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/*.so /usr/lib/x86_64-linux-gnu/
+	sudo ln -s /usr/lib/x86_64-linux-gnu/hdf5/serial/*.a /usr/lib/x86_64-linux-gnu/
 else
 	# Ubuntu 14 style HDF5 library hierarchy. Need to move the .h
 	sudo ln -s /usr/include/hdf5*.h /usr/local/include/
@@ -116,13 +114,25 @@ echo '############# Part 3 of 3: Installing Neutrino (with Python hooks)! ######
 echo '## MAKING THE MAIN PROGRAM ##'
 make -f nMakefile
 
-## Make python scripting hooks (./PyNeutrino.so)
-echo '## MAKING THE PYTHON HOOKS ##'
-make -f nMakefile py # for python scripting # ADDED 6-20-2014 by GREG/SCOTT 
-
 # Copy the essential shared libraries (.so) into the /usr/lib libraries folder
 echo '## COPYING .SO SHARED LIBRARIES TO /USR/LIB/ ##'
 sudo cp libNeutrino.so.1 nPhysImage/libnPhysImageF.so /usr/lib/
+
+# And while we're at it, if you are running Ubuntu 15 you may not have the python-qt4 package available.
+if ! [dpkg-query -W python-qt4-dev]; then
+	# Which means, you need to download and build it from source. Yuck:
+	wget 'http://sourceforge.net/projects/pyqt/files/PyQt4/PyQt-4.11.4/PyQt-x11-gpl-4.11.4.tar.gz'
+	tar -xvf PyQt-*
+	cd PyQt-*
+	python configure.py --confirm-license
+	make -j
+	sudo make install
+	cd ..
+fi
+
+## Make python scripting hooks (./PyNeutrino.so)
+echo '## MAKING THE PYTHON HOOKS ##'
+make -f nMakefile py # for python scripting # ADDED 6-20-2014 by GREG/SCOTT 
 
 # Finished
 echo 'All done!'
