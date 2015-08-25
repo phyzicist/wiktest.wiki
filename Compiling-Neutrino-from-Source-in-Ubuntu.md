@@ -1,4 +1,4 @@
-Note: Tested on Ubuntu 13.10 64-bit system. Installation script “mybash” is definitely for Ubuntu.
+Tested on Ubuntu 14.04.3 LTS 64-bit system. These instructions really only work for Ubuntu, I would imagine, but they may give any Debian users a starting point as to the required packages.
 
 Pull down the latest Neutrino source code from GitHub:
 
