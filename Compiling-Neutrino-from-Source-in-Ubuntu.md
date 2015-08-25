@@ -7,12 +7,12 @@ sudo apt-get install git
 git clone git://github.com/aflux/neutrino
 ```
 
-Navigate into the source code folder.
+Navigate into the source code folder:
 ```bash
 cd neutrino
 ```
 
-Install a whole myriad of dependencies.
+Install a whole myriad of dependencies:
 ```bash
 ## Update Ubuntu's repository
 sudo apt-get -y update
@@ -49,19 +49,19 @@ sudo apt-get -y install python-numpy python-scipy python-matplotlib # for advanc
 sudo apt-get -y install python-h5py # useful for saving HDF5 files
 ```
 
-The Neutrino installer looks for HDF5 files in '/usr/local/include/', but Ubuntu installs them to '/usr/include/'. We need to make symlinks from where they actually are to where Neutrino looks.
+Now, before we can actually install Neutrino, we need to do a bit of a hack. The Neutrino installer looks for HDF5 files in '/usr/local/include/', but Ubuntu installs them to '/usr/include/'. We need to make symlinks from where they actually are to where Neutrino looks:
 ```bash
 sudo ln -s /usr/include/hdf5*.h /usr/local/include/
 sudo ln -s /usr/include/H5*.h /usr/local/include/
 sudo ln -s /usr/include/hdf /usr/local/include/
 ```
 
-Make main program (./Neutrino). Cross your fingers here that you got all the dependencies!
+Now that that's done, we can try and make the main program (./Neutrino). Cross your fingers here that you got all the dependencies downloaded correctly!
 ```bash
 make -f nMakefile
 ```
 
-Make the python hooks (./PyNeutrino.so)
+If that worked (there is now a file in the folder called "Neutrino"), make the python hooks (./PyNeutrino.so)
 ```bash
 make -f nMakefile py
 ```
